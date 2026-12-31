@@ -72,7 +72,7 @@ export const MUTATIONS = [
     id: 'M06', what: 'the mauling adversary XORs Δ at the wrong offset (shown on the page)',
     file: 'src/games/maul.ts',
     anchor: '  for (let i = 0; i < MSG_BYTES; i++) out[scheme.bodyOffset + i] ^= delta[i];',
-    replace: '  for (let i = 0; i < MSG_BYTES; i++) out[i] ^= delta[i];',
+    replace: '  for (let i = 0; i < MSG_BYTES; i++) out[scheme.bodyOffset + i - (scheme.bodyOffset > 0 ? 1 : 0)] ^= delta[i];',
     owner: CLAIM('flip a bit: AES-CTR delivers m ⊕ Δ and node:crypto agrees'),
   },
   {

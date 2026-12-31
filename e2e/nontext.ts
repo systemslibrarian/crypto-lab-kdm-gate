@@ -16,11 +16,12 @@ import type { Page } from '@playwright/test';
  * overrides, and that is what this oracle exists to measure rather than
  * trust: `.btn-primary` and `.tab-btn.active` paint an `--accent` fill and
  * take `--accent-ink` as their edge, the metric chips draw a semantic border
- * on a `color-mix()` tint, and the `aria-invalid` recolouring of the input
- * mask and the editor only appears in states the drive reaches.
+ * on a `color-mix()` tint, and the `aria-invalid` recolouring of the inputs
+ * and the editor only appears in states the drive reaches.
  *
- * The generated-content half: the stylesheet's only `content` is the
- * `.select-wrap::after` chevron, drawn with two borders in `--text-dim`; the
+ * The generated-content half: the stylesheet's `content` is the
+ * `.select-wrap::after` chevron, drawn with two borders in `--text-dim`, and
+ * the ⚠ glyph before a leaked-key byte-map label, in `--alarm-text`; the
  * `<summary>` triangles are `::marker`, the UA's own. It runs at every state,
  * so that stays a measurement rather than a reading of the stylesheet.
  *

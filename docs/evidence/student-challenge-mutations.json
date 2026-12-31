@@ -1,0 +1,288 @@
+{
+  "recordedAt": "2026-12-31T20:54:58.340Z",
+  "baselinePassed": 6,
+  "baselineBuildPassed": true,
+  "baselineBundle": {
+    "file": "challenge-kit-CjwtFhT1.js cpa.worker-C2CWZ5-O.js index-XRuUuoI4.js runtime-BeQHue8b.js student-challenge-BBK5pbaE.js",
+    "sha256": "fbc69ab29f6b8ee1894e28047ad5382b5836f7c2b4f84a85f4a334880c6656a4"
+  },
+  "validationCommand": "npm run build",
+  "sources": {
+    "src/challenge/kdm-game.ts": "2d82559eceb0f1b8094e9e02ac26492a1ea1c9e3436416dd17e88de1639dc925"
+  },
+  "testsSha256": {
+    "src/challenge/kdm-game.test.ts": "a7be0dae50c86b82c8c82966457ad499e6c9e09d4b815e2aed2c11f77feab763",
+    "src/challenge/fixtures.test.ts": "a5d71c7794340d6e098424aa2daf60fef6b924731fd6b30d8e9164afec9372a6"
+  },
+  "runnerSha256": "6c9956e3b66c43dc703ad7f486d8fd8705cdb6950a50381fe45512d6113786c4",
+  "sharedRunner": {
+    "resolved": "git+https://github.com/systemslibrarian/crypto-lab-hidden-bit.git#b70969fc88ded0ca8c983a9d1874f720072fbbd8",
+    "integrity": "sha512-5S1yDr3Xif6/Ps52uUXmHxkPPZN7HIDRRDOT/iXcAAL0mqEoVEHqjWgyUPlIXJ76ZjORxd5aqcA3pzFp/V/Ozg=="
+  },
+  "mutations": [
+    {
+      "name": "inverted scorer",
+      "owner": "the KDM Challenge game scores by comparing with the key: a right answer wins, any other 32 bytes lose",
+      "failureMessages": [
+        "AssertionError: expected false to be true // Object.is equality\n    at /tmp/kdm-gate-challenge-mutations-PHIpFM/src/challenge/kdm-game.test.ts:66:37\n    at async file:///home/claude/crypto-lab-kdm-gate/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
+      ],
+      "otherFailures": [
+        "shared browser/Python fixtures cases.json: real games, every reply each program saw, its answer and the outcome",
+        "the KDM Challenge game the worked program wins exactly as predicted: envelope 1, gcm 0, xorpad 1; the control and the starter never win"
+      ],
+      "typecheckPassed": true,
+      "buildPassed": true,
+      "productionBundle": {
+        "file": "challenge-kit-CjwtFhT1.js cpa.worker-C2CWZ5-O.js index-BZ1WQavd.js runtime-BeQHue8b.js student-challenge-3LeWAFZe.js",
+        "sha256": "a50badc834fdf361b93447a3ea5e38cf0740a952d21c59ffcbd05b3a7f8f892e"
+      },
+      "productionBundleChanged": true,
+      "mutatedSha256": {
+        "src/challenge/kdm-game.ts": "859902c4085313088b9a35a73f270d09f5eef16e1fa9c85a0e2bf6971ff048a8"
+      },
+      "killed": true
+    },
+    {
+      "name": "scorer compares only the first half",
+      "owner": "the KDM Challenge game scores by comparing with the key: a right answer wins, any other 32 bytes lose",
+      "failureMessages": [
+        "AssertionError: expected true to be false // Object.is equality\n    at /tmp/kdm-gate-challenge-mutations-PHIpFM/src/challenge/kdm-game.test.ts:70:39\n    at async file:///home/claude/crypto-lab-kdm-gate/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
+      ],
+      "otherFailures": [],
+      "typecheckPassed": true,
+      "buildPassed": true,
+      "productionBundle": {
+        "file": "challenge-kit-CjwtFhT1.js cpa.worker-C2CWZ5-O.js index-Bx7zvtIz.js runtime-BeQHue8b.js student-challenge-DCQlOigi.js",
+        "sha256": "d0d0dafcb8e8f4ebfb2e7462a21cd194f80d9388753e7533577bf5767f12f1ba"
+      },
+      "productionBundleChanged": true,
+      "mutatedSha256": {
+        "src/challenge/kdm-game.ts": "795ae87b887a5389caeb5234142df403f2eab6aab918ceda8c4599baf6b04df8"
+      },
+      "killed": true
+    },
+    {
+      "name": "kdm encrypts zeros instead of the key",
+      "owner": "the KDM Challenge game the worked program wins exactly as predicted: envelope 1, gcm 0, xorpad 1; the control and the starter never win",
+      "failureMessages": [
+        "AssertionError: expected +0 to be 6 // Object.is equality\n    at /tmp/kdm-gate-challenge-mutations-PHIpFM/src/challenge/kdm-game.test.ts:25:44\n    at async file:///home/claude/crypto-lab-kdm-gate/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
+      ],
+      "otherFailures": [
+        "shared browser/Python fixtures cases.json: real games, every reply each program saw, its answer and the outcome",
+        "the KDM Challenge game the replies are the schemes’ real ciphertexts: E′_K(K) = 01 ‖ K ‖ 0^28; GCM matches node:crypto; the XOR pad returns m ⊕ K"
+      ],
+      "typecheckPassed": true,
+      "buildPassed": true,
+      "productionBundle": {
+        "file": "challenge-kit-CjwtFhT1.js cpa.worker-C2CWZ5-O.js index-CKulKRb_.js runtime-BeQHue8b.js student-challenge-9RWHrY5w.js",
+        "sha256": "0dcbb13e37d4c73da1a8b39cff68dc431c7f40d0e231168c2d6b39425567555d"
+      },
+      "productionBundleChanged": true,
+      "mutatedSha256": {
+        "src/challenge/kdm-game.ts": "0a137709ccc3814b3e04f52e1abe81bf3e2628f5f955cf9bf691e2d3067decd6"
+      },
+      "killed": true
+    },
+    {
+      "name": "encrypt ignores the message and encrypts zeros",
+      "owner": "the KDM Challenge game the replies are the schemes’ real ciphertexts: E′_K(K) = 01 ‖ K ‖ 0^28; GCM matches node:crypto; the XOR pad returns m ⊕ K",
+      "failureMessages": [
+        "AssertionError: expected '8c9daebfd0e1f203142536473c0135cddc161…' to be '8c9daebfd0e1f203142536477d40748c9d575…' // Object.is equality\n    at /tmp/kdm-gate-challenge-mutations-PHIpFM/src/challenge/kdm-game.test.ts:56:66\n    at async file:///home/claude/crypto-lab-kdm-gate/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
+      ],
+      "otherFailures": [
+        "shared browser/Python fixtures cases.json: real games, every reply each program saw, its answer and the outcome"
+      ],
+      "typecheckPassed": true,
+      "buildPassed": true,
+      "productionBundle": {
+        "file": "challenge-kit-CjwtFhT1.js cpa.worker-C2CWZ5-O.js index-CGe-TbLs.js runtime-BeQHue8b.js student-challenge-BJ-Nevm8.js",
+        "sha256": "bd1e30e5a1c76485e9139aa0dd955f0eb9fa68679523607b29d8f658ab1d2238"
+      },
+      "productionBundleChanged": true,
+      "mutatedSha256": {
+        "src/challenge/kdm-game.ts": "379c64b6263abfd87145bef7f667e37d1944f1387ac21eb24d7443f1b8cba625"
+      },
+      "killed": true
+    },
+    {
+      "name": "nonce tape restarts for every encryption",
+      "owner": "the KDM Challenge game the replies are the schemes’ real ciphertexts: E′_K(K) = 01 ‖ K ‖ 0^28; GCM matches node:crypto; the XOR pad returns m ⊕ K",
+      "failureMessages": [
+        "AssertionError: expected 'c0d1e2f30415263748596a7b0d0c9ce3886bb…' to be '8c9daebfd0e1f203142536477d40748c9d575…' // Object.is equality\n    at /tmp/kdm-gate-challenge-mutations-PHIpFM/src/challenge/kdm-game.test.ts:56:66\n    at async file:///home/claude/crypto-lab-kdm-gate/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
+      ],
+      "otherFailures": [
+        "shared browser/Python fixtures cases.json: real games, every reply each program saw, its answer and the outcome"
+      ],
+      "typecheckPassed": true,
+      "buildPassed": true,
+      "productionBundle": {
+        "file": "challenge-kit-CjwtFhT1.js cpa.worker-C2CWZ5-O.js index-FRgkDNWy.js runtime-BeQHue8b.js student-challenge-D08TBVx8.js",
+        "sha256": "532c7cb9dc99cfe73137f08ffc4f0ac04df7a93b95449f93b5c518c2ed063896"
+      },
+      "productionBundleChanged": true,
+      "mutatedSha256": {
+        "src/challenge/kdm-game.ts": "ffd2cc701072f01709c683c0e2c7e8227676b8def36e1d94c0ba6d21104aa593"
+      },
+      "killed": true
+    },
+    {
+      "name": "kdm allowed twice",
+      "owner": "the KDM Challenge game fails closed: kdm with arguments or twice, a fifth encryption, a message that is not 32 bytes, a malformed answer, sticky failure, a closed game",
+      "failureMessages": [
+        "Error: promise resolved \"Uint8Array[ 1, 136, 153, 170, …(-125) ]\" instead of rejecting\n    at _Assertion.__VITEST_REJECTS__ (file:///home/claude/crypto-lab-kdm-gate/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at _Assertion.propertyGetter (file:///home/claude/crypto-lab-kdm-gate/node_modules/chai/index.js:1607:27)\n    at Reflect.get (<anonymous>)\n    at Object.proxyGetter [as get] (file:///home/claude/crypto-lab-kdm-gate/node_modules/chai/index.js:1696:22)\n    at /tmp/kdm-gate-challenge-mutations-PHIpFM/src/challenge/kdm-game.test.ts:79:36\n    at async file:///home/claude/cry"
+      ],
+      "otherFailures": [],
+      "typecheckPassed": true,
+      "buildPassed": true,
+      "productionBundle": {
+        "file": "challenge-kit-CjwtFhT1.js cpa.worker-C2CWZ5-O.js index-DVPGlwPh.js runtime-BeQHue8b.js student-challenge-BxTTVtwn.js",
+        "sha256": "6b11c317c22d96552dcf3dc577797bc59aa93840b2c35d504fe486b451a3e489"
+      },
+      "productionBundleChanged": true,
+      "mutatedSha256": {
+        "src/challenge/kdm-game.ts": "1e605083a9459dbc8a0620bf94c2b98e38acdb79d9fda040e0c99e6cb7c1f8ac"
+      },
+      "killed": true
+    },
+    {
+      "name": "arguments to kdm accepted",
+      "owner": "the KDM Challenge game fails closed: kdm with arguments or twice, a fifth encryption, a message that is not 32 bytes, a malformed answer, sticky failure, a closed game",
+      "failureMessages": [
+        "Error: promise resolved \"Uint8Array[ 1, 136, 153, 170, …(-125) ]\" instead of rejecting\n    at _Assertion.__VITEST_REJECTS__ (file:///home/claude/crypto-lab-kdm-gate/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at _Assertion.propertyGetter (file:///home/claude/crypto-lab-kdm-gate/node_modules/chai/index.js:1607:27)\n    at Reflect.get (<anonymous>)\n    at Object.proxyGetter [as get] (file:///home/claude/crypto-lab-kdm-gate/node_modules/chai/index.js:1696:22)\n    at /tmp/kdm-gate-challenge-mutations-PHIpFM/src/challenge/kdm-game.test.ts:75:39"
+      ],
+      "otherFailures": [],
+      "typecheckPassed": true,
+      "buildPassed": true,
+      "productionBundle": {
+        "file": "challenge-kit-CjwtFhT1.js cpa.worker-C2CWZ5-O.js index-DjeFwO5Q.js runtime-BeQHue8b.js student-challenge-AhOZautN.js",
+        "sha256": "19effbf4a1abcdf7af9db7105ee52846e87ee42ab278dcc0359388d930af46d6"
+      },
+      "productionBundleChanged": true,
+      "mutatedSha256": {
+        "src/challenge/kdm-game.ts": "6623e59b494dce016410117e76b7887efe7fdfedad6f9c42d2aa7f405a5a1def"
+      },
+      "killed": true
+    },
+    {
+      "name": "a fifth encryption allowed",
+      "owner": "the KDM Challenge game fails closed: kdm with arguments or twice, a fifth encryption, a message that is not 32 bytes, a malformed answer, sticky failure, a closed game",
+      "failureMessages": [
+        "Error: promise resolved \"Uint8Array[ 91, 108, 125, 142, …(-98) ]\" instead of rejecting\n    at _Assertion.__VITEST_REJECTS__ (file:///home/claude/crypto-lab-kdm-gate/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at _Assertion.propertyGetter (file:///home/claude/crypto-lab-kdm-gate/node_modules/chai/index.js:1607:27)\n    at Reflect.get (<anonymous>)\n    at Object.proxyGetter [as get] (file:///home/claude/crypto-lab-kdm-gate/node_modules/chai/index.js:1696:22)\n    at /tmp/kdm-gate-challenge-mutations-PHIpFM/src/challenge/kdm-game.test.ts:82:58\n    at async file:///home/claude/cry"
+      ],
+      "otherFailures": [],
+      "typecheckPassed": true,
+      "buildPassed": true,
+      "productionBundle": {
+        "file": "challenge-kit-CjwtFhT1.js cpa.worker-C2CWZ5-O.js index-Dd2sYFES.js runtime-BeQHue8b.js student-challenge-BHfvO_5U.js",
+        "sha256": "78af9e853d7ada3c4eb566f108d4576008373c44807807df6d3daa1da6fb8f98"
+      },
+      "productionBundleChanged": true,
+      "mutatedSha256": {
+        "src/challenge/kdm-game.ts": "9472ee2d8f230743e5895bceef8a47007010e31883c2f8f755bc5b6375144c6c"
+      },
+      "killed": true
+    },
+    {
+      "name": "messages of any length encrypted",
+      "owner": "the KDM Challenge game fails closed: kdm with arguments or twice, a fifth encryption, a message that is not 32 bytes, a malformed answer, sticky failure, a closed game",
+      "failureMessages": [
+        "Error: expected [Function] to throw error including 'encrypt takes one message of exactly …' but got 'keys and messages are 32 bytes'\n    at _Assertion.__VITEST_REJECTS__ (file:///home/claude/crypto-lab-kdm-gate/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at _Assertion.propertyGetter (file:///home/claude/crypto-lab-kdm-gate/node_modules/chai/index.js:1607:27)\n    at Reflect.get (<anonymous>)\n    at Object.proxyGetter [as get] (file:///home/claude/crypto-lab-kdm-gate/node_modules/chai/index.js:1696:22)\n    at /tmp/kdm-gate-challenge-mutations-PHIpFM/src/challenge/kdm-game.tes"
+      ],
+      "otherFailures": [],
+      "typecheckPassed": true,
+      "buildPassed": true,
+      "productionBundle": {
+        "file": "challenge-kit-CjwtFhT1.js cpa.worker-C2CWZ5-O.js index-6EJXNTes.js runtime-BeQHue8b.js student-challenge-hJcrXJLk.js",
+        "sha256": "e2c43f8a948ea7b45c07a1582ac62b1c032fa197940424fbca60bff35ea34ac6"
+      },
+      "productionBundleChanged": true,
+      "mutatedSha256": {
+        "src/challenge/kdm-game.ts": "482be01dda88efa72b3c538ab0c66b5fa8d632fc7174bf34471941c3cd4a4544"
+      },
+      "killed": true
+    },
+    {
+      "name": "answers of any length accepted",
+      "owner": "the KDM Challenge game fails closed: kdm with arguments or twice, a fifth encryption, a message that is not 32 bytes, a malformed answer, sticky failure, a closed game",
+      "failureMessages": [
+        "Error: expected [Function] to throw error including 'encrypt takes one message of exactly …' but got 'keys and messages are 32 bytes'\n    at _Assertion.__VITEST_REJECTS__ (file:///home/claude/crypto-lab-kdm-gate/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at _Assertion.propertyGetter (file:///home/claude/crypto-lab-kdm-gate/node_modules/chai/index.js:1607:27)\n    at Reflect.get (<anonymous>)\n    at Object.proxyGetter [as get] (file:///home/claude/crypto-lab-kdm-gate/node_modules/chai/index.js:1696:22)\n    at /tmp/kdm-gate-challenge-mutations-PHIpFM/src/challenge/kdm-game.tes"
+      ],
+      "otherFailures": [],
+      "typecheckPassed": true,
+      "buildPassed": true,
+      "productionBundle": {
+        "file": "challenge-kit-CjwtFhT1.js cpa.worker-C2CWZ5-O.js index-B83VqOE4.js runtime-BeQHue8b.js student-challenge-CSCiyEja.js",
+        "sha256": "298e96ee07743782c91c8e3a5a0aac7260f9a31cfd4d9b52c884408b4b283d9a"
+      },
+      "productionBundleChanged": true,
+      "mutatedSha256": {
+        "src/challenge/kdm-game.ts": "82d78806d85a9f79b25437fba73ba668f58c06a06d42a9c7469dab010e6850af"
+      },
+      "killed": true
+    },
+    {
+      "name": "forgotten sticky failure",
+      "owner": "the KDM Challenge game fails closed: kdm with arguments or twice, a fifth encryption, a message that is not 32 bytes, a malformed answer, sticky failure, a closed game",
+      "failureMessages": [
+        "Error: promise resolved \"Uint8Array[ 1, 136, 153, 170, …(-125) ]\" instead of rejecting\n    at _Assertion.__VITEST_REJECTS__ (file:///home/claude/crypto-lab-kdm-gate/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at _Assertion.propertyGetter (file:///home/claude/crypto-lab-kdm-gate/node_modules/chai/index.js:1607:27)\n    at Reflect.get (<anonymous>)\n    at Object.proxyGetter [as get] (file:///home/claude/crypto-lab-kdm-gate/node_modules/chai/index.js:1696:22)\n    at /tmp/kdm-gate-challenge-mutations-PHIpFM/src/challenge/kdm-game.test.ts:76:36\n    at async file:///home/claude/cry"
+      ],
+      "otherFailures": [],
+      "typecheckPassed": true,
+      "buildPassed": true,
+      "productionBundle": {
+        "file": "challenge-kit-CjwtFhT1.js cpa.worker-C2CWZ5-O.js index-DpkchG3c.js runtime-BeQHue8b.js student-challenge-BL7V0F6E.js",
+        "sha256": "0b4e0cfd3845ba5b3f926497c016e8b5f99875a12e8c69eaa7fb9f7c1a9a5050"
+      },
+      "productionBundleChanged": true,
+      "mutatedSha256": {
+        "src/challenge/kdm-game.ts": "3198e3c5bd75e1726cff0b802b0031161da309b1e85db7a47344717b5f0c537b"
+      },
+      "killed": true
+    },
+    {
+      "name": "a closed game still answers",
+      "owner": "the KDM Challenge game fails closed: kdm with arguments or twice, a fifth encryption, a message that is not 32 bytes, a malformed answer, sticky failure, a closed game",
+      "failureMessages": [
+        "Error: promise resolved \"Uint8Array[ 1, 23, 40, 57, 74, …(-29) ]\" instead of rejecting\n    at _Assertion.__VITEST_REJECTS__ (file:///home/claude/crypto-lab-kdm-gate/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at _Assertion.propertyGetter (file:///home/claude/crypto-lab-kdm-gate/node_modules/chai/index.js:1607:27)\n    at Reflect.get (<anonymous>)\n    at Object.proxyGetter [as get] (file:///home/claude/crypto-lab-kdm-gate/node_modules/chai/index.js:1696:22)\n    at /tmp/kdm-gate-challenge-mutations-PHIpFM/src/challenge/kdm-game.test.ts:94:36\n    at async file:///home/claude/cry"
+      ],
+      "otherFailures": [],
+      "typecheckPassed": true,
+      "buildPassed": true,
+      "productionBundle": {
+        "file": "challenge-kit-CjwtFhT1.js cpa.worker-C2CWZ5-O.js index-BvSWQmCq.js runtime-BeQHue8b.js student-challenge-DAndGdM6.js",
+        "sha256": "a862bfdf1ab51cb8e28f46f9023ddf5cc8582566f0846dc7524e56dade309266"
+      },
+      "productionBundleChanged": true,
+      "mutatedSha256": {
+        "src/challenge/kdm-game.ts": "867276edf4f529fec186fa9d6b587ce590548d135e4bc70e1268886e812f2609"
+      },
+      "killed": true
+    },
+    {
+      "name": "secrets not from one random draw",
+      "owner": "the KDM Challenge game draws exactly 92 random bytes per game in one call, and refuses a bad random source",
+      "failureMessages": [
+        "AssertionError: expected [ 93 ] to deeply equal [ 92 ]\n    at /tmp/kdm-gate-challenge-mutations-PHIpFM/src/challenge/kdm-game.test.ts:101:19"
+      ],
+      "otherFailures": [],
+      "typecheckPassed": true,
+      "buildPassed": true,
+      "productionBundle": {
+        "file": "challenge-kit-CjwtFhT1.js cpa.worker-C2CWZ5-O.js index-C6VCLqel.js runtime-BeQHue8b.js student-challenge-CDjD68iL.js",
+        "sha256": "0aae84312f727380e7c2ac4b539ba9d4bc7b49554fa628f8d17e041ad9e84d1f"
+      },
+      "productionBundleChanged": true,
+      "mutatedSha256": {
+        "src/challenge/kdm-game.ts": "a7c50ea2306158980e028b2bdf638477110733da14b04d7888b934f037520b7d"
+      },
+      "killed": true
+    }
+  ],
+  "restoredPassed": 6,
+  "restoredBundle": {
+    "file": "challenge-kit-CjwtFhT1.js cpa.worker-C2CWZ5-O.js index-XRuUuoI4.js runtime-BeQHue8b.js student-challenge-BBK5pbaE.js",
+    "sha256": "fbc69ab29f6b8ee1894e28047ad5382b5836f7c2b4f84a85f4a334880c6656a4"
+  },
+  "restored": true,
+  "allKilled": true
+}

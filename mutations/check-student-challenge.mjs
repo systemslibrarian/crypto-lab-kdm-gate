@@ -56,7 +56,7 @@ const mutations = [
   ["encrypt ignores the message and encrypts zeros", [[CHALLENGE, "const c = await ex.scheme.encrypt(k, new Uint8Array(argument as Uint8Array) as Bytes, nonces);", "const c = await ex.scheme.encrypt(k, new Uint8Array(KEY_BYTES) as Bytes, nonces);"]]],
   ["nonce tape restarts for every encryption", [[CHALLENGE, "    at += n;\n", "    at += 0;\n"]]],
   ["kdm allowed twice", [[CHALLENGE, "|| kdmCalls >= 1) return fail(new RangeError(KDM_MESSAGE));", "|| kdmCalls >= 2) return fail(new RangeError(KDM_MESSAGE));"]]],
-  ["arguments to kdm accepted", [[CHALLENGE, "if (!(argument === undefined || (Array.isArray(argument) && argument.length === 0)) || kdmCalls >= 1)", "if (kdmCalls >= 1)"]]],
+  ["arguments to kdm accepted", [[CHALLENGE, "if (!(argument === undefined || (Array.isArray(argument) && argument.length === 0)) || kdmCalls >= 1)", "if ((argument === null && kdmCalls < 0) || kdmCalls >= 1)"]]],
   ["a fifth encryption allowed", [[CHALLENGE, "if (encryptCalls >= MAX_ENCRYPTS) throw new RangeError(BUDGET_MESSAGE);", "if (encryptCalls >= MAX_ENCRYPTS + 1) throw new RangeError(BUDGET_MESSAGE);"]]],
   ["messages of any length encrypted", [[CHALLENGE, "if (!isBlock(argument)) throw new TypeError(ENCRYPT_MESSAGE);", "if (!(argument instanceof Uint8Array)) throw new TypeError(ENCRYPT_MESSAGE);"]]],
   ["answers of any length accepted", [[CHALLENGE, "const isBlock = (v: unknown): v is Uint8Array => v instanceof Uint8Array && v.length === MSG_BYTES;", "const isBlock = (v: unknown): v is Uint8Array => v instanceof Uint8Array && v.length >= MSG_BYTES - 1;"]]],
