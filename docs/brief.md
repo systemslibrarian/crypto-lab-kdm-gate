@@ -130,7 +130,7 @@ Not in the library (obtain from the publisher; cite by title, authors, venue, ye
 ## FACTS (write tests from these, not from your code)
 
 1. **Separating scheme, fixed length.** Keys and messages are 32 bytes. E'_k(m) is a 61-byte string: if m ≠ k, 0x00 ‖ nonce (12) ‖ AES-256-GCM_k(nonce, m) (32 + 16); if m = k, 0x01 ‖ k ‖ 28 zero bytes. Decryption: flag 0x01 → return bytes 1–32; flag 0x00 → GCM-decrypt; any other flag or length → reject. E' decrypts correctly for every m.
-2. **Why E' is IND-CPA (argument, not measurement).** An adversary that never submits m = k sees only AES-GCM ciphertexts; submitting k requires guessing a 256-bit key. The page shows this argument in text; the game result is displayed as "no advantage observed in N games", never "secure".
+2. **Why E' is IND-CPA (argument, not measurement).** An adversary that never submits m = k sees only AES-GCM ciphertexts; submitting k requires guessing a 256-bit key. *(Qualified after the outside review of 2026-12-31: the bound is AES-GCM's own advantage — which assumes non-repeating random 96-bit nonces, at most q(q − 1)/2⁹⁷ — plus the chance an adaptive adversary submits k, bounded by key recovery from AES-GCM rather than one blind guess, plus 2⁻²⁵⁶ for the all-zero key in the Fake world. BRS print the construction without a proof.)* The page shows this argument in text; the game result is displayed as "no advantage observed in N games", never "secure".
 3. **KDM:** a KDM query for f(k) = k makes E' output k in clear.
 4. **Deferred, named only:** circular security (two-key cycles need their own multi-key construction from the source; the one-key separation does not give it automatically) and selective opening (needs BHY's simulation-based definition; "guess the unopened messages" is not by itself a failure). Each is a possible future lab.
 
@@ -198,6 +198,7 @@ named source before it becomes a test.
 **C. IND-CPA game:** a guard test proves the game rejects adversary messages equal to k only if the game definition says so — otherwise the guard is absent and the argument in FACTS 2 is shown. The measured result is displayed (N, interval), not gated.
 **D. Mutations:** (1) flag omitted (ciphertext lengths then differ: killed by the length test); (2) m = k branch encrypts instead of leaking (KDM test fails); (3) KDM game compares to a different key; (4) decrypt ignores the flag.
 **E. Fail-closed named tests:** each EDGE CASE.
+**F. Added after the outside review of 2026-12-31 (docs/review-2026-12-31.md), worked by hand:** (K1) with the key 0^32 the Fake world encrypts 0^32 = K, so E′ replies 01 ‖ 0^60 and an adversary that says Fake on flag 01 wins every game; with every GCM nonce forced equal, the repeat test is right in 200 of 200 games against E′ and AES-GCM. (K2) a flag-01 envelope 01 ‖ P ‖ 0^28 written without the key decrypts to P under any key; per 50 key-less forgeries E′, AES-CTR and the XOR pad accept 50 and AES-GCM 0; the page never words E′ as authenticated. (K3) Pr[Real | Real] − Pr[Real | Fake] is +1 for an always-right adversary, 0 for one that always says Real, −1 for an always-wrong one (also flagged: the alarm is two-sided); with 3 Real of 10 games and counts 2 and 1 it is 2/3 − 1/7 while 2·rate − 1 = 0.6.
 
 ---
 

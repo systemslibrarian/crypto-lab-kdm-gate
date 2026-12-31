@@ -10,7 +10,10 @@ Choices made while building KDM Gate, with the reason for each. The brief
   bytes. The brief says "the standard chosen-plaintext game" without fixing a
   form; using the source's own form keeps exhibit 03 and the KDM game of
   exhibit 04 (their Definition 4.1, also real-or-fake) one family. The hidden
-  world is a fair coin, so advantage = 2·Pr[right] − 1.
+  world is a fair coin, so advantage = 2·Pr[right] − 1 in expectation. The page
+  labels that a signed estimate and also shows Pr[Real | Real] − Pr[Real | Fake]
+  from the run's own counts (BRS's definition is that signed difference; many
+  texts take its absolute value). Review of 2026-12-31, K3.
 - **No M ≠ K guard** (acceptance check C). The BRS definition puts no
   restriction on the messages an adversary may ask. The game therefore has no
   guard, a unit test proves it (an adversary handed K submits it and wins every
@@ -73,11 +76,13 @@ paper cluster. Scoped as follows:
   0% means this attack failed, not that the scheme is non-malleable. GCM's
   guarantee is attributed to its tag through Bellare–Namprempre (INT-CTXT plus
   IND-CPA gives IND-CCA).
-- **The table** plays four schemes × three experiments (IND-CPA with the
-  repeat test, the mauling experiment, KDM key recovery), each cell a fresh
+- **The table** plays four schemes × four experiments (IND-CPA with the
+  repeat test, the mauling experiment, KDM key recovery, and — added after the
+  review of 2026-12-31, K2 — a forger writing ciphertexts without the key), each cell a fresh
   real run, so the separations read in both directions: CTR passes IND-CPA and
   is mauled; E′ resists the flip and leaks its key; GCM fails none of these
-  three adversaries; the XOR pad fails IND-CPA and mauling.
+  four adversaries; the XOR pad fails IND-CPA and mauling. A last column states
+  each scheme's ciphertext integrity: E′ is not authenticated as a whole.
 - **Not built:** chosen-ciphertext games, other relations, replay or
   reordering, and NM-secure public-key constructions.
 

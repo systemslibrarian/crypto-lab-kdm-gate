@@ -179,6 +179,13 @@ export async function runCpa(opts: {
 
 export interface CpaSummary {
   readonly rate: number;
+  /**
+   * Review K3: the advantage as BRS define it, Pr[says Real | Real] − Pr[says Real | Fake],
+   * estimated from this run's own counts (null when one world never came up). Signed: an
+   * adversary that is reliably WRONG has a large negative value. Many texts report its
+   * absolute value instead. `advantage` = 2·rate − 1 equals it only in expectation.
+   */
+  readonly difference: number | null;
   readonly interval: { lo: number; hi: number };
   readonly advantage: number;
   readonly advantageInterval: { lo: number; hi: number };
@@ -188,12 +195,18 @@ export interface CpaSummary {
 }
 
 /** What the page reports: win rate with its Wilson 95% interval, advantage = 2·rate − 1, and the alarm rule. */
-export function summarize(run: Pick<CpaRun, 'games' | 'wins'>): CpaSummary {
+export function summarize(run: Pick<CpaRun, 'games' | 'wins'> & Partial<Pick<CpaRun, 'realGames' | 'saidRealInReal' | 'saidRealInFake'>>): CpaSummary {
   const rate = run.games ? run.wins / run.games : 0;
+  const real = run.realGames;
+  const fake = real === undefined ? undefined : run.games - real;
+  const difference = real === undefined || fake === undefined || real === 0 || fake === 0 || run.saidRealInReal === undefined || run.saidRealInFake === undefined
+    ? null
+    : run.saidRealInReal / real - run.saidRealInFake / fake;
   const interval = wilson(run.wins, run.games);
   const tail = fairCoinTail(run.wins, run.games);
   return {
     rate,
+    difference,
     interval,
     advantage: 2 * rate - 1,
     advantageInterval: { lo: 2 * interval.lo - 1, hi: 2 * interval.hi - 1 },

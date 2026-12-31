@@ -9,12 +9,24 @@
  *
  * `bodyOffset` is where the encrypted message bytes start: public knowledge of
  * the format, which the mauling adversary uses.
+ *
+ * `integrity` (review of 2026-12-31, K2): whether a ciphertext made WITHOUT the key
+ * can be accepted. E′ is NOT authenticated as a whole: its flag-00 branch carries a
+ * GCM tag, but D′ accepts any well-padded flag-01 envelope, tag-free, from anyone.
  */
 import { ctrXor, CTR_IV_BYTES, gcmOpen, gcmSeal, NONCE_BYTES, TAG_BYTES, type KeyHandle } from './aesgcm';
 import { concat, KEY_BYTES, MSG_BYTES, xor, type Bytes, type RandomBytes } from './bytes';
 import { ENVELOPE_BYTES, envelopeDecrypt, envelopeEncrypt, type Opened } from './separating';
 
 export type SchemeId = 'envelope' | 'gcm' | 'ctr' | 'xorpad';
+export type Integrity = 'tag' | 'none' | 'gcm-branch-only';
+
+/** How the page words each integrity level. E′'s wording must never call it authenticated. */
+export const INTEGRITY_TEXT: Readonly<Record<Integrity, string>> = {
+  tag: 'authenticated: every accepted ciphertext passed a 128-bit tag check',
+  none: 'not authenticated: no tag, so any ciphertext of the right length is accepted',
+  'gcm-branch-only': 'not authenticated as a whole: the flag-00 branch has a GCM tag, but a flag-01 envelope carries no tag and anyone can write one',
+};
 
 export interface Scheme {
   readonly id: SchemeId;
@@ -23,7 +35,8 @@ export interface Scheme {
   readonly ctBytes: number;
   readonly bodyOffset: number;
   readonly randomized: boolean;
-  readonly authenticated: boolean;
+  /** 'tag': every accepted ciphertext passed a tag check; 'none': no tag at all; 'gcm-branch-only': E′ — a tag on flag 00 only. */
+  readonly integrity: Integrity;
   encrypt(k: KeyHandle, m: Bytes, random: RandomBytes): Promise<Bytes>;
   decrypt(k: KeyHandle, c: Bytes): Promise<Opened>;
 }
@@ -39,7 +52,7 @@ export const ENVELOPE: Scheme = {
   ctBytes: ENVELOPE_BYTES,
   bodyOffset: 1 + NONCE_BYTES,
   randomized: true,
-  authenticated: true,
+  integrity: 'gcm-branch-only',
   encrypt: envelopeEncrypt,
   decrypt: envelopeDecrypt,
 };
@@ -51,7 +64,7 @@ export const GCM: Scheme = {
   ctBytes: NONCE_BYTES + MSG_BYTES + TAG_BYTES,
   bodyOffset: NONCE_BYTES,
   randomized: true,
-  authenticated: true,
+  integrity: 'tag',
   async encrypt(k, m, random) {
     need32(k, m);
     const nonce = random(NONCE_BYTES);
@@ -71,7 +84,7 @@ export const CTR: Scheme = {
   ctBytes: CTR_IV_BYTES + MSG_BYTES,
   bodyOffset: CTR_IV_BYTES,
   randomized: true,
-  authenticated: false,
+  integrity: 'none',
   async encrypt(k, m, random) {
     need32(k, m);
     const iv = random(CTR_IV_BYTES);
@@ -90,7 +103,7 @@ export const XORPAD: Scheme = {
   ctBytes: MSG_BYTES,
   bodyOffset: 0,
   randomized: false,
-  authenticated: false,
+  integrity: 'none',
   async encrypt(k, m) {
     need32(k, m);
     return xor(m, k.raw);

@@ -125,7 +125,7 @@ export function renderKdmPanel(root: HTMLElement): void {
           'section',
           { class: 'game-col', id: 'kdm-fix-kdm', 'aria-labelledby': 'kdm-fix-kdm-title' },
           h('h3', { id: 'kdm-fix-kdm-title' }, 'The key-dependent-message game'),
-          h('p', { 'data-field': 'kdm-distinguish' }, `Real-or-fake with g = identity: the adversary was right in ${dist.wins} of ${dist.games} games (advantage ${(2 * dist.wins / dist.games - 1).toFixed(3)}).`),
+          h('p', { 'data-field': 'kdm-distinguish' }, `Real-or-fake with g = identity: the adversary was right in ${dist.wins} of ${dist.games} games (signed advantage estimate ${(2 * dist.wins / dist.games - 1).toFixed(3)}).`),
           ...recoveryView(rec, 'kdm-fix'),
         ),
       ),

@@ -1,7 +1,7 @@
 import { playMaul } from '../games/maul';
 import { runMatrix, type MatrixRow } from '../games/matrix';
 import { ascii, fromHex, printable, toHex, xor } from '../schemes/bytes';
-import { SCHEMES, type SchemeId } from '../schemes/schemes';
+import { INTEGRITY_TEXT, SCHEMES, type SchemeId } from '../schemes/schemes';
 import { DEFAULT_RANDOM } from '../rng';
 import { control, evidenceRetired, field, h, note, panelIntro, rawData, select, selectWrap, threatModel, toneChip, verdict } from './dom';
 
@@ -71,6 +71,8 @@ export function renderMaulPanel(root: HTMLElement): void {
       cell('cpa', !r.cpa.found, `${r.cpa.found ? 'advantage found' : 'no advantage observed'}: ${r.cpa.wins} of ${r.cpa.games} right`),
       cell('maul', r.maul.wins === 0, `${r.maul.wins === 0 ? 'not mauled' : 'mauled'}: ${r.maul.wins} of ${r.maul.games} (${pct(r.maul.wins, r.maul.games)})`),
       cell('kdm', r.kdm.recovered === 0, `${r.kdm.recovered === 0 ? 'key not read' : 'key leaked'}: ${r.kdm.recovered} of ${r.kdm.games}`),
+      cell('forge', r.forge.accepted === 0, `${r.forge.accepted === 0 ? 'no forgery accepted' : 'forged without the key'}: ${r.forge.accepted} of ${r.forge.games} accepted`),
+      h('td', { 'data-cell': 'integrity', 'data-integrity': s.integrity }, INTEGRITY_TEXT[s.integrity]),
     );
   }
 
@@ -94,12 +96,12 @@ export function renderMaulPanel(root: HTMLElement): void {
         h(
           'table',
           { class: 'compare-table', id: 'ml-table' },
-          h('caption', {}, `Four schemes, three games, ${games} real games in every cell. ✓ means the adversary failed; ⚠ means it succeeded.`),
-          h('thead', {}, h('tr', {}, h('th', { scope: 'col' }, 'Scheme'), h('th', { scope: 'col' }, 'Chosen-plaintext (repeat test)'), h('th', { scope: 'col' }, 'Mauling (XOR a Δ in)'), h('th', { scope: 'col' }, 'KDM (read the key from E_K(K))'))),
+          h('caption', {}, `Four schemes, four experiments, ${games} real runs in every cell. ✓ means the adversary failed; ⚠ means it succeeded. The last column says what the scheme’s decryption checks, by construction.`),
+          h('thead', {}, h('tr', {}, h('th', { scope: 'col' }, 'Scheme'), h('th', { scope: 'col' }, 'Chosen-plaintext (repeat test)'), h('th', { scope: 'col' }, 'Mauling (XOR a Δ in)'), h('th', { scope: 'col' }, 'KDM (read the key from E_K(K))'), h('th', { scope: 'col' }, 'Forgery (written without the key)'), h('th', { scope: 'col' }, 'Ciphertext integrity'))),
           body,
         ),
       ),
-      h('p', { class: 'help' }, 'Read across each row: passing one game predicts nothing about the next. AES-CTR passes the chosen-plaintext game and is mauled. E′ resists the flip (its GCM tag) and leaks its key. AES-GCM fails none of these three experiments — which shows only that these three adversaries failed. The XOR pad fails the first two outright; its key-dependent reply is all zeros, so this adversary reads nothing there — but one chosen-plaintext query of 0…0 already returns the key.'),
+      h('p', { class: 'help', id: 'ml-table-help' }, 'Read across each row: passing one game predicts nothing about the next. AES-CTR passes the chosen-plaintext game and is mauled. E′ resists the flip — the flip lands in its GCM branch, whose tag refuses it — yet E′ is not authenticated as a whole: every flag-01 envelope written without the key is accepted, and it leaks its key. AES-GCM fails none of these four experiments, which shows only that these four adversaries failed; in particular “key not read” is not a KDM-security guarantee for AES-GCM — this adversary reads a key only from E′’s flag-01 branch, and nothing on this page proves AES-GCM secure for key-dependent messages. The XOR pad fails the first two outright; its key-dependent reply is all zeros, so this adversary reads nothing there — but one chosen-plaintext query of 0…0 already returns the key.'),
       rawData('ml-table-raw', 'The table as data', rows),
     );
   }
@@ -129,8 +131,8 @@ export function renderMaulPanel(root: HTMLElement): void {
       h('div', { class: 'action-row' }, run),
     ),
     out,
-    h('h3', {}, 'Three games, four schemes'),
-    h('p', { class: 'help' }, 'Each property is its own game, and passing one says nothing about the next. This table plays all of them against every scheme in this lab, each cell a fresh run with fresh keys.'),
+    h('h3', {}, 'Four experiments, four schemes'),
+    h('p', { class: 'help' }, 'Each property is its own game, and passing one says nothing about the next. This table plays all of them against every scheme in this lab, each cell a fresh run with fresh keys — including a forger who writes ciphertexts without the key, which is where E′’s tag-free branch shows.'),
     h('fieldset', { class: 'controls' }, h('legend', {}, 'The table'), control('ml-n', 'Games per cell', selectWrap(n)), h('div', { class: 'action-row' }, tableRun)),
     tableOut,
     note('caveat', 'The mauling experiment here is one fixed relation — the new message is the old one XOR Δ — not the full simulation-based definition of non-malleability. A scheme that resists it has resisted this attack. AES-GCM’s guarantee comes from its tag: ciphertext integrity together with chosen-plaintext security gives security against chosen-ciphertext attacks (Bellare and Namprempre, 2000).'),

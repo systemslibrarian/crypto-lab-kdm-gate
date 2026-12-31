@@ -145,6 +145,58 @@ export const MUTATIONS = [
     replace: "      { key: 'tags', ok: cpa.checks.tagVerified === cpa.checks.replies - cpa.checks.keyBranch, enforced: false,",
     owner: CLAIM('the negative claim: no advantage in IND-CPA and the key leaked, with every check green'),
   },
+  // Review of 2026-12-31 — K1: the assumptions the argument names.
+  {
+    id: 'M18', what: 'review K1: E′ "fixed" to skip its key branch for the all-zero key (the 2⁻²⁵⁶ Fake-world term vanishes)',
+    file: 'src/schemes/separating.ts',
+    anchor: '  if (equal(m, k.raw)) return concat(Uint8Array.of(FLAG_KEY), k.raw, zeros(KEY_PAD_BYTES));',
+    replace: '  if (equal(m, k.raw) && m.some((b) => b !== 0)) return concat(Uint8Array.of(FLAG_KEY), k.raw, zeros(KEY_PAD_BYTES));',
+    owner: UNIT('K1 the all-zero key'),
+  },
+  // K2: ciphertext integrity, the forgery column.
+  {
+    id: 'M19', what: 'review K2: E′ labelled authenticated (integrity "tag")',
+    file: 'src/schemes/schemes.ts',
+    anchor: "  integrity: 'gcm-branch-only',",
+    replace: "  integrity: 'tag',",
+    owner: UNIT('K2 E′ is not labelled authenticated'),
+  },
+  {
+    id: 'M20', what: 'review K2: the forger writes E′ envelopes with flag 00, so the tag-free branch is never tried (shown on the page)',
+    file: 'src/games/forge.ts',
+    anchor: "  if (scheme.id === 'envelope') return concat(Uint8Array.of(FLAG_KEY), random(KEY_BYTES), zeros(KEY_PAD_BYTES));",
+    replace: "  if (scheme.id === 'envelope') return concat(Uint8Array.of(FLAG_KEY - 1), random(KEY_BYTES), zeros(KEY_PAD_BYTES));",
+    owner: CLAIM('flip a bit: AES-CTR delivers m ⊕ Δ and node:crypto agrees'),
+  },
+  {
+    id: 'M21', what: 'review K2: the forgery column counts rejections as accepted (shown on the page)',
+    file: 'src/games/forge.ts',
+    anchor: '  return { scheme: scheme.id, forged: toHex(c), accepted: opened.ok, branch: opened.ok ? opened.branch : null };',
+    replace: '  return { scheme: scheme.id, forged: toHex(c), accepted: !opened.ok, branch: opened.ok ? opened.branch : null };',
+    owner: CLAIM('flip a bit: AES-CTR delivers m ⊕ Δ and node:crypto agrees'),
+  },
+  {
+    id: 'M22', what: 'review K2: the integrity column words E′ as authenticated (shown on the page)',
+    file: 'src/schemes/schemes.ts',
+    anchor: "  'gcm-branch-only': 'not authenticated as a whole: the flag-00 branch has a GCM tag, but a flag-01 envelope carries no tag and anyone can write one',",
+    replace: "  'gcm-branch-only': 'authenticated: the envelope carries a GCM tag',",
+    owner: CLAIM('regression (review K2): no sentence on the page calls E′'),
+  },
+  // K3: the signed estimate and the two-sided alarm.
+  {
+    id: 'M23', what: 'review K3: the signed difference computed the wrong way round (shown on the page)',
+    file: 'src/games/indcpa.ts',
+    anchor: '    : run.saidRealInReal / real - run.saidRealInFake / fake;',
+    replace: '    : run.saidRealInFake / fake - run.saidRealInReal / real;',
+    owner: CLAIM('the chosen-plaintext game: every count re-derived from the run'),
+  },
+  {
+    id: 'M24', what: 'review K3: the alarm made one-sided (only better than chance counts)',
+    file: 'src/rng.ts',
+    anchor: '  const dev = Math.abs(k - n / 2);',
+    replace: '  const dev = k - n / 2;',
+    owner: UNIT('K3 the alarm is two-sided'),
+  },
   {
     id: 'M17', what: 'gate bite: muted text token darkened below 4.5:1',
     file: 'src/style.css',

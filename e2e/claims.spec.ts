@@ -117,6 +117,20 @@ test.describe('displayed claims', () => {
     await expect(page.locator('#cpa-readout [data-field="games"]')).toHaveText('1000');
     await expect(page.locator('#cpa-readout [data-field="wins"]')).toHaveText(String(r.wins));
     await expect(page.locator('#cpa-readout [data-field="rate"]')).toHaveText(`${pct(r.wins / r.games)} (${pct(lo)} to ${pct(hi)})`);
+    // Review K3: the signed difference, re-derived from the run's own counts.
+    const diff = (x: Run) => x.saidRealInReal / x.realGames - x.saidRealInFake / (x.games - x.realGames);
+    const sgn = (v: number) => `${v >= 0 ? '+' : '−'}${Math.abs(v).toFixed(3)} (size ${Math.abs(v).toFixed(3)})`;
+    await expect(page.locator('#cpa-readout [data-field="difference"]')).toHaveText(sgn(diff(r)));
+    await expect(page.locator('#cpa-readout dt').filter({ hasText: 'Signed advantage estimate' })).toHaveCount(1);
+    await expect(page.locator('#cpa-stats-notes')).toContainText('alarm is two-sided');
+    await expect(page.locator('#cpa-stats-notes')).toContainText('runs × 10⁻⁶');
+    // Review K1: the argument names its assumptions.
+    const steps = page.locator('#cpa-argument-steps li');
+    await expect(steps).toHaveCount(4);
+    await expect(steps.nth(1)).toContainText('q(q − 1)/2⁹⁷');
+    await expect(steps.nth(2)).toContainText('adaptive');
+    await expect(steps.nth(2)).toContainText('that figure alone is not the bound');
+    await expect(steps.nth(3)).toContainText('the key itself is 0…0');
     // The broken control: the repeat test against the XOR pad wins every game.
     await page.locator('#cpa-scheme').selectOption('xorpad');
     await expect(page.locator('#cpa-out .evidence-retired')).toBeVisible();
@@ -126,6 +140,9 @@ test.describe('displayed claims', () => {
     await expect(page.locator('#cpa-out .verdict[data-verdict="advantage"]')).toBeVisible({ timeout: 60_000 });
     const x = await raw<Run>(page, 'cpa-raw');
     expect(x.wins).toBe(200);
+    // Right every time: Pr[Real | Real] = 1, Pr[Real | Fake] = 0 → +1.
+    expect(diff(x)).toBe(1);
+    await expect(page.locator('#cpa-readout [data-field="difference"]')).toHaveText(sgn(1));
     const [m, zero] = x.first.queries;
     expect(zero.m).toBe('00'.repeat(32));
     // XOR pad: Fake replies are both K; Real replies are M ⊕ K and K.
@@ -233,7 +250,7 @@ test.describe('displayed claims', () => {
     // The table: four schemes, three games, every cell from the published counts.
     await page.locator('#ml-table-run').click();
     await expect(page.locator('#ml-table tbody tr')).toHaveCount(4, { timeout: 60_000 });
-    type Row = { scheme: string; cpa: { games: number; wins: number; found: boolean }; maul: { games: number; wins: number }; kdm: { games: number; recovered: number } };
+    type Row = { scheme: string; cpa: { games: number; wins: number; found: boolean }; maul: { games: number; wins: number }; kdm: { games: number; recovered: number }; forge: { games: number; accepted: number } };
     const rows = await raw<Row[]>(page, 'ml-table-raw');
     const by = Object.fromEntries(rows.map((r) => [r.scheme, r]));
     for (const s of ['envelope', 'gcm', 'ctr']) {
@@ -249,6 +266,35 @@ test.describe('displayed claims', () => {
       await expect(tr.locator('[data-cell="cpa"]')).toHaveAttribute('data-ok', String(!r.cpa.found));
       await expect(tr.locator('[data-cell="maul"]')).toContainText(`${r.maul.wins} of ${r.maul.games}`);
       await expect(tr.locator('[data-cell="kdm"]')).toContainText(`${r.kdm.recovered} of ${r.kdm.games}`);
+      await expect(tr.locator('[data-cell="forge"]')).toContainText(`${r.forge.accepted} of ${r.forge.games} accepted`);
+      await expect(tr.locator('[data-cell="forge"]')).toHaveAttribute('data-ok', String(r.forge.accepted === 0));
     }
+    // Review K2: key-less forgeries. E′'s is 01 ‖ 32 bytes ‖ 28 zeros, which D′ accepts with no key; a
+    // random 60-byte GCM ciphertext needs a 2⁻¹²⁸ tag; CTR and the XOR pad accept anything of their length.
+    expect([by.envelope.forge.accepted, by.gcm.forge.accepted, by.ctr.forge.accepted, by.xorpad.forge.accepted]).toEqual([100, 0, 100, 100]);
+    const env = page.locator('#ml-table tr[data-scheme="envelope"]');
+    await expect(env.locator('[data-cell="forge"]')).toContainText('forged without the key');
+    await expect(env.locator('[data-cell="integrity"]')).toHaveText(/^not authenticated as a whole/);
+    await expect(page.locator('#ml-table tr[data-scheme="gcm"] [data-cell="integrity"]')).toHaveText(/^authenticated/);
+    await expect(page.locator('#ml-table-help')).toContainText('is not a KDM-security guarantee for AES-GCM');
+  });
+
+  test('regression (review K2): no sentence on the page calls E′ or its envelope authenticated without saying it is not', async ({ page }) => {
+    await boot(page, 'dark');
+    await openTab(page, /Flip a bit/);
+    await page.locator('#ml-table-run').click();
+    await expect(page.locator('#ml-table tbody tr')).toHaveCount(4, { timeout: 60_000 });
+    // Every panel's text, hidden ones included.
+    const text = await page.locator('main').evaluate((m) => m.textContent ?? '');
+    const sentences = text.split(/(?<=[.:;!?])\s+/).filter((x) => /(E′|envelope)/.test(x) && /authenticat/i.test(x));
+    expect(sentences.length).toBeGreaterThan(0);
+    for (const x of sentences) {
+      expect(x, x).toMatch(/not authenticated|unauthenticated|no tag|00 branch/i);
+    }
+    // The decrypt-what-you-type exhibit: a flag-01 envelope with no key behind it is accepted and labelled tag-free.
+    await openTab(page, /The envelope/);
+    await page.locator('#ev-ct').fill('01' + 'ab'.repeat(32) + '00'.repeat(28));
+    await page.locator('#ev-dec').click();
+    await expect(page.locator('#ev-dec-out .verdict')).toContainText('no key was needed to read this');
   });
 });

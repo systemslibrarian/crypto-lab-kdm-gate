@@ -1,9 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import { handle } from '../schemes/aesgcm';
 import { ascii, equal, hex, toHex, xor, zeros } from '../schemes/bytes';
-import { CTR, ENVELOPE, GCM, SCHEMES, XORPAD } from '../schemes/schemes';
+import { CTR, ENVELOPE, GCM, INTEGRITY_TEXT, SCHEMES, XORPAD } from '../schemes/schemes';
 import { seededBytes } from '../testing/seeded';
-import { ADVERSARIES, playCpa, runCpa, summarize, toldKeyAdversary } from './indcpa';
+import { ADVERSARIES, playCpa, runCpa, summarize, toldKeyAdversary, type CpaAdversary, type ReplyChecks } from './indcpa';
+import { forgeryOf, playForge, runForge } from './forge';
+import { envelopeDecrypt } from '../schemes/separating';
 import { INTERCEPTED_TEXT, kdmOracle, plaintextOf, playKdmRecovery, runKdmDistinguish, UnsupportedKdmFunction } from './kdm';
 import { maul, playMaul, runMaul } from './maul';
 import { fairCoinTail, wilson } from '../rng';
@@ -158,5 +160,130 @@ describe('the mauling experiment (non-malleability)', () => {
     expect(g.won).toBe(true);
     expect(g.opened).toBe(toHex(target));
     expect(maul(CTR, hex(g.c), xor(m, target)).length).toBe(48);
+  });
+});
+
+/*
+ * Review of 2026-12-31. Expected values are worked by hand in each comment, from the
+ * definitions (BRS §2–3, SP 800-38D), not read off a run.
+ */
+describe('review K1: the assumptions behind “E′ passes the chosen-plaintext game”', () => {
+  it('K1 teaching fixture only: the ordinary game accepts a supplied key as a message, and no page adversary is handed K', async () => {
+    // The game has no M ≠ K guard (BRS §3): told K, an adversary submits it and sees flag 01.
+    const random = seededBytes(31);
+    const key = random(32);
+    const g = await playCpa(ENVELOPE, toldKeyAdversary(key), random, undefined, key);
+    expect(g.queries[0].m).toBe(toHex(key));
+    expect(g.queries[0].c.slice(0, 2)).toBe(g.world === 'real' ? '01' : '00');
+    expect(ADVERSARIES.map((a) => a.id)).not.toContain('told-key');
+  });
+
+  // Says Fake when it sees flag 01, otherwise Real. Asks for one random non-zero message.
+  const flagWatcher: CpaAdversary = {
+    id: 'flag-watcher', name: 'flag watcher',
+    async play(oracle, random) {
+      let m = random(32);
+      while (m.every((b) => b === 0)) m = random(32);
+      const c = await oracle(m);
+      return c[0] === 0x01 ? 0 : 1;
+    },
+  };
+
+  it('K1 the all-zero key: the Fake world encrypts 0…0 = K, so the key branch fires — the 2⁻²⁵⁶ term of the argument', async () => {
+    // K = 0^32. Fake: E′ encrypts 0^32 = K → 01 ‖ 0^32 ‖ 0^28 → the watcher says Fake (right).
+    // Real: a non-zero M ≠ K → flag 00 → says Real (right). So every game is won.
+    const random = seededBytes(32);
+    const checks: ReplyChecks = { replies: 0, roundTrips: 0, rightLength: 0, tagVerified: 0, keyBranch: 0 };
+    let fake = 0;
+    for (let i = 0; i < 60; i++) {
+      const g = await playCpa(ENVELOPE, flagWatcher, random, checks, zeros(32));
+      expect(g.won, `game ${i} (${g.world})`).toBe(true);
+      if (g.world === 'fake') {
+        fake++;
+        expect(g.queries[0].c).toBe('01' + '00'.repeat(60));
+      }
+    }
+    expect(fake).toBeGreaterThan(0);
+    expect(checks.keyBranch).toBe(fake);
+    // With a random key the branch never fires, so the watcher always says Real: it wins exactly the Real games.
+    const r = await runCpa({ scheme: ENVELOPE, adversary: flagWatcher, games: 200, random });
+    expect(r.wins).toBe(r.realGames);
+    expect(r.checks.keyBranch).toBe(0);
+  });
+
+  it('K1 a repeated GCM nonce breaks the chosen-plaintext game: with every nonce equal, the repeat test is right in every game against E′ and AES-GCM', async () => {
+    // Same key, same nonce: Fake replies both encrypt 0^32 → identical bytes → says Fake (right);
+    // Real replies encrypt M ≠ 0 and 0^32 → different bytes → says Real (right). 200 of 200.
+    const seeded = seededBytes(33);
+    const stuckNonce = (n: number) => (n === 12 ? new Uint8Array(12).fill(7) : seeded(n));
+    for (const scheme of [ENVELOPE, GCM]) {
+      const r = await runCpa({ scheme, adversary: adv('repeat'), games: 200, random: stuckNonce });
+      expect(r.wins, scheme.id).toBe(200);
+      expect(summarize(r).found).toBe(true);
+    }
+    // With fresh random nonces the same adversary wins only the Real games (about half).
+    const fresh = await runCpa({ scheme: ENVELOPE, adversary: adv('repeat'), games: 200, random: seededBytes(34) });
+    expect(fresh.wins).toBe(fresh.realGames);
+  });
+});
+
+describe('review K2: E′ has no ciphertext integrity as a whole, and is never described as authenticated', () => {
+  it('K2 E′ is not labelled authenticated: its integrity is the GCM branch only, and the page wording says “not authenticated”', () => {
+    expect(ENVELOPE.integrity).toBe('gcm-branch-only');
+    expect(GCM.integrity).toBe('tag');
+    expect([CTR.integrity, XORPAD.integrity]).toEqual(['none', 'none']);
+    expect(INTEGRITY_TEXT['gcm-branch-only'].startsWith('not authenticated')).toBe(true);
+    expect(INTEGRITY_TEXT['gcm-branch-only']).toContain('flag-01 envelope carries no tag');
+    expect(INTEGRITY_TEXT.none.startsWith('not authenticated')).toBe(true);
+    expect(INTEGRITY_TEXT.tag.startsWith('authenticated')).toBe(true);
+  });
+
+  it('K2 FORGERY: a flag-01 envelope written without the key is accepted, branch “key” — even though the flip into the GCM branch is refused', async () => {
+    const random = seededBytes(35);
+    const payload = random(32);
+    const forged = new Uint8Array(61);
+    forged[0] = 0x01;
+    forged.set(payload, 1);
+    // Any key at all: D′ never looks at it on this branch.
+    for (const key of [zeros(32), random(32), random(32)]) {
+      const opened = await envelopeDecrypt(handle(key), forged);
+      expect(opened).toEqual({ ok: true, m: payload, branch: 'key' });
+    }
+    expect(toHex(forgeryOf(ENVELOPE, seededBytes(36))).slice(0, 2)).toBe('01');
+    expect((await playForge(ENVELOPE, random)).branch).toBe('key');
+    // The mauling flip lands in the GCM branch, and its tag refuses it.
+    expect((await runMaul(ENVELOPE, 50, random)).wins).toBe(0);
+  });
+
+  it('K2 the forgery column: E′, AES-CTR and the XOR pad accept every key-less forgery; AES-GCM accepts none (a random tag verifies with probability 2⁻¹²⁸)', async () => {
+    const random = seededBytes(37);
+    const counts = [];
+    for (const scheme of [ENVELOPE, GCM, CTR, XORPAD]) counts.push((await runForge(scheme, 50, random)).accepted);
+    expect(counts).toEqual([50, 0, 50, 50]);
+  });
+});
+
+describe('review K3: the advantage is a signed estimate, and the alarm is two-sided', () => {
+  it('K3 the signed difference Pr[says Real | Real] − Pr[says Real | Fake]: +1, 0, −1 and undefined, by hand', () => {
+    // Always right: 100 Real said Real, 0 of 100 Fake said Real → 1 − 0 = +1.
+    expect(summarize({ games: 200, wins: 200, realGames: 100, saidRealInReal: 100, saidRealInFake: 0 }).difference).toBe(1);
+    // Always says Real: 1 − 1 = 0, though it is right in half the games.
+    expect(summarize({ games: 200, wins: 100, realGames: 100, saidRealInReal: 100, saidRealInFake: 100 }).difference).toBe(0);
+    // Always wrong: 0 − 1 = −1; 2·rate − 1 = −1 too.
+    const wrong = summarize({ games: 200, wins: 0, realGames: 100, saidRealInReal: 0, saidRealInFake: 100 });
+    expect([wrong.difference, wrong.advantage]).toEqual([-1, -1]);
+    // 3 Real of 10 → 2/3 − 1/7: the estimate need not equal 2·rate − 1 in a sample.
+    const uneven = summarize({ games: 10, wins: 8, realGames: 3, saidRealInReal: 2, saidRealInFake: 1 });
+    expect(uneven.difference).toBeCloseTo(2 / 3 - 1 / 7, 12);
+    expect(uneven.advantage).toBeCloseTo(0.6, 12);
+    expect(summarize({ games: 5, wins: 5, realGames: 5, saidRealInReal: 5, saidRealInFake: 0 }).difference).toBeNull();
+  });
+
+  it('K3 the alarm is two-sided: right in 0 of 200 games is an advantage found, just like 200 of 200', () => {
+    // Two-sided tail at k = 0 of 200 is 2 · 2⁻²⁰⁰, far below 10⁻⁶.
+    expect(summarize({ games: 200, wins: 0 }).found).toBe(true);
+    expect(summarize({ games: 200, wins: 200 }).found).toBe(true);
+    expect(fairCoinTail(0, 200)).toBeCloseTo(2 * 2 ** -200, 70);
+    expect(summarize({ games: 200, wins: 100 }).found).toBe(false);
   });
 });

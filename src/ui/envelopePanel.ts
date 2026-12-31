@@ -94,7 +94,7 @@ export function renderEnvelopePanel(root: HTMLElement): void {
   root.replaceChildren(
     panelIntro(
       'The envelope',
-      'Here is a scheme built to fail one game and pass another. Call it E′. For any ordinary message it is AES-256-GCM, a standard authenticated cipher: a random nonce, the encrypted message and a tag. But it checks one thing first — whether the message is the key itself. If it is, E′ writes the key out in clear.',
+      'Here is a scheme built to fail one game and pass another. Call it E′. For any ordinary message it is AES-256-GCM — a standard authenticated cipher — behind a flag byte: a random nonce, the encrypted message and a tag. But it checks one thing first — whether the message is the key itself. If it is, E′ writes the key out in clear, with no tag. So E′ as a whole is not authenticated: only its flag-00 branch is.',
       'That rule is deliberately silly. Black, Rogaway and Shrimpton (2002) gave this construction to make a point: a scheme can be secure in the standard game and still fall apart the moment it encrypts its own key. Every ciphertext is exactly 61 bytes either way, so the length gives nothing away.',
     ),
     h(
