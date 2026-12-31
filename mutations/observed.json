@@ -1,8 +1,8 @@
 {
-  "ranAt": "2026-12-31T20:50:49.746Z",
+  "ranAt": "2026-12-31T21:01:35.833Z",
   "baselineBundle": "bf3950436d8fe4cca556d30f1794dd3a",
   "restoredBundleMatches": true,
-  "killed": 16,
+  "killed": 17,
   "total": 17,
   "records": [
     {
@@ -66,7 +66,10 @@
       "file": "src/games/maul.ts",
       "owner": "npx playwright test --project=claims --retries=0 -g \"flip a bit: AES-CTR delivers m ⊕ Δ and node:crypto agrees\"",
       "ownerPassedUnmutated": true,
-      "result": "DOES NOT BUILD"
+      "bundleHashChanged": true,
+      "ownerFailedMutated": true,
+      "result": "KILLED",
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:203:3 › displayed claims › flip a bit: AES-CTR delivers m ⊕ Δ and node:crypto agrees; AES-GCM refuses; every table cell re-derived (5.5s)"
     },
     {
       "id": "M07",
@@ -110,7 +113,7 @@
       "bundleHashChanged": true,
       "ownerFailedMutated": true,
       "result": "KILLED",
-      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:100:3 › displayed claims › the chosen-plaintext game: every count re-derived from the run, the first game re-decrypted with node:crypto (5.7s)"
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:100:3 › displayed claims › the chosen-plaintext game: every count re-derived from the run, the first game re-decrypted with node:crypto (5.6s)"
     },
     {
       "id": "M11",
@@ -121,7 +124,7 @@
       "bundleHashChanged": true,
       "ownerFailedMutated": true,
       "result": "KILLED",
-      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:51:3 › displayed claims › the envelope: every ciphertext re-decrypted with node:crypto, byte map and flags checked, malformed ciphertexts rejected by name (566ms)"
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:51:3 › displayed claims › the envelope: every ciphertext re-decrypted with node:crypto, byte map and flags checked, malformed ciphertexts rejected by name (541ms)"
     },
     {
       "id": "M12",
@@ -176,7 +179,7 @@
       "bundleHashChanged": true,
       "ownerFailedMutated": true,
       "result": "KILLED",
-      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:174:3 › displayed claims › the negative claim: no advantage in IND-CPA and the key leaked, with every check green (5.7s)"
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:174:3 › displayed claims › the negative claim: no advantage in IND-CPA and the key leaked, with every check green (5.6s)"
     },
     {
       "id": "M17",
