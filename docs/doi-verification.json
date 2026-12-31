@@ -1,0 +1,174 @@
+{
+  "checkedUtc": "2026-12-31",
+  "scope": "Bibliographic checks for every DOI in src/reading.json: each DOI resolves in OpenAlex (and, for the Springer and IEEE DOIs, in Crossref) with the cited title, ordered authors, year and pages. Black, Rogaway and Shrimpton is dated 2003 by its publisher (the SAC 2002 proceedings); the citation names both. Master Catalog Paper IDs come from the brief (EP2002-0100, CL13849); the library copy EP2009-0101 is Bellare and Yilek's full version of the encryption part of the Bellare–Hofheinz–Yilek EUROCRYPT 2009 paper, which is cited by its own DOI. No change to cryptographic code, attack exercises or research claims.",
+  "records": [
+    {
+      "doi": "10.1016/0022-0000(84)90070-9",
+      "title": "Probabilistic encryption",
+      "authors": [
+        "Shafi Goldwasser",
+        "Silvio Micali"
+      ],
+      "year": 1984,
+      "openalexId": "W4210300416",
+      "venue": "Journal of Computer and System Sciences",
+      "pages": "270-299",
+      "catalogId": null,
+      "citation": "Shafi Goldwasser and Silvio Micali, “Probabilistic encryption,” Journal of Computer and System Sciences 28(2), 1984, pp. 270–299.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1016/0022-0000(84)90070-9",
+      "checkedUtc": "2026-12-31"
+    },
+    {
+      "doi": "10.1109/SFCS.1997.646128",
+      "title": "A concrete security treatment of symmetric encryption",
+      "authors": [
+        "Mihir Bellare",
+        "Anand Desai",
+        "E. Jokipii",
+        "Phillip Rogaway"
+      ],
+      "year": 1997,
+      "openalexId": "W2139172211",
+      "venue": "Annual Symposium on Foundations of Computer Science",
+      "pages": "394-403",
+      "catalogId": null,
+      "citation": "Mihir Bellare, Anand Desai, E. Jokipii and Phillip Rogaway, “A concrete security treatment of symmetric encryption,” 38th Annual Symposium on Foundations of Computer Science (FOCS 1997), pp. 394–403.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1109/SFCS.1997.646128",
+      "checkedUtc": "2026-12-31"
+    },
+    {
+      "doi": "10.1007/3-540-36492-7_6",
+      "title": "Encryption-Scheme Security in the Presence of Key-Dependent Messages",
+      "authors": [
+        "John Black",
+        "Phillip Rogaway",
+        "Thomas Shrimpton"
+      ],
+      "year": 2003,
+      "openalexId": "W1485489906",
+      "venue": "Lecture Notes in Computer Science",
+      "pages": "62-75",
+      "catalogId": "EP2002-0100",
+      "citation": "John Black, Phillip Rogaway and Thomas Shrimpton, “Encryption-Scheme Security in the Presence of Key-Dependent Messages,” Selected Areas in Cryptography (SAC 2002), 2003, pp. 62–75.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/3-540-36492-7_6",
+      "checkedUtc": "2026-12-31"
+    },
+    {
+      "doi": "10.6028/NIST.SP.800-38D",
+      "title": "Recommendation for block cipher modes of operation : GaloisCounter Mode (GCM) and GMAC",
+      "authors": [
+        "Morris J. Dworkin"
+      ],
+      "year": 2007,
+      "openalexId": "W2727655671",
+      "venue": null,
+      "pages": null,
+      "catalogId": null,
+      "citation": "Morris J. Dworkin, “Recommendation for Block Cipher Modes of Operation: Galois/Counter Mode (GCM) and GMAC,” NIST Special Publication 800-38D, 2007.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.6028/NIST.SP.800-38D",
+      "checkedUtc": "2026-12-31"
+    },
+    {
+      "doi": "10.1007/978-3-540-85174-5_7",
+      "title": "Circular-Secure Encryption from Decision Diffie-Hellman",
+      "authors": [
+        "Dan Boneh",
+        "Shai Halevi",
+        "Mike Hamburg",
+        "Rafail Ostrovsky"
+      ],
+      "year": 2008,
+      "openalexId": "W1949164874",
+      "venue": "Lecture Notes in Computer Science",
+      "pages": "108-125",
+      "catalogId": "CL13849",
+      "citation": "Dan Boneh, Shai Halevi, Mike Hamburg and Rafail Ostrovsky, “Circular-Secure Encryption from Decision Diffie-Hellman,” CRYPTO 2008, LNCS 5157, pp. 108–125.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-540-85174-5_7",
+      "checkedUtc": "2026-12-31"
+    },
+    {
+      "doi": "10.1137/S0097539795291562",
+      "title": "Nonmalleable Cryptography",
+      "authors": [
+        "Danny Dolev",
+        "Cynthia Dwork",
+        "Moni Naor"
+      ],
+      "year": 2000,
+      "openalexId": "W2911777915",
+      "venue": "SIAM Journal on Computing",
+      "pages": "391-437",
+      "catalogId": null,
+      "citation": "Danny Dolev, Cynthia Dwork and Moni Naor, “Nonmalleable Cryptography,” SIAM Journal on Computing 30(2), 2000, pp. 391–437.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1137/S0097539795291562",
+      "checkedUtc": "2026-12-31"
+    },
+    {
+      "doi": "10.1007/BFb0055718",
+      "title": "Relations among notions of security for public-key encryption schemes",
+      "authors": [
+        "Mihir Bellare",
+        "Anand Desai",
+        "David Pointcheval",
+        "Phillip Rogaway"
+      ],
+      "year": 1998,
+      "openalexId": "W1516512945",
+      "venue": "Lecture Notes in Computer Science",
+      "pages": "26-45",
+      "catalogId": null,
+      "citation": "Mihir Bellare, Anand Desai, David Pointcheval and Phillip Rogaway, “Relations among notions of security for public-key encryption schemes,” CRYPTO 1998, pp. 26–45.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/BFb0055718",
+      "checkedUtc": "2026-12-31"
+    },
+    {
+      "doi": "10.1007/3-540-44448-3_41",
+      "title": "Authenticated Encryption: Relations among Notions and Analysis of the Generic Composition Paradigm",
+      "authors": [
+        "Mihir Bellare",
+        "Chanathip Namprempre"
+      ],
+      "year": 2000,
+      "openalexId": "W1656028867",
+      "venue": "Lecture Notes in Computer Science",
+      "pages": "531-545",
+      "catalogId": null,
+      "citation": "Mihir Bellare and Chanathip Namprempre, “Authenticated Encryption: Relations among Notions and Analysis of the Generic Composition Paradigm,” ASIACRYPT 2000, pp. 531–545.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/3-540-44448-3_41",
+      "checkedUtc": "2026-12-31"
+    },
+    {
+      "doi": "10.1007/3-540-44987-6_7",
+      "title": "An Efficient System for Non-transferable Anonymous Credentials with Optional Anonymity Revocation",
+      "authors": [
+        "Jan L. Camenisch",
+        "Anna Lysyanskaya"
+      ],
+      "year": 2001,
+      "openalexId": "W2165210192",
+      "venue": "Lecture Notes in Computer Science",
+      "pages": "93-118",
+      "catalogId": null,
+      "citation": "Jan Camenisch and Anna Lysyanskaya, “An Efficient System for Non-transferable Anonymous Credentials with Optional Anonymity Revocation,” EUROCRYPT 2001, pp. 93–118.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/3-540-44987-6_7",
+      "checkedUtc": "2026-12-31"
+    },
+    {
+      "doi": "10.1007/978-3-642-01001-9_1",
+      "title": "Possibility and Impossibility Results for Encryption and Commitment Secure under Selective Opening",
+      "authors": [
+        "Mihir Bellare",
+        "Dennis Hofheinz",
+        "Scott Yilek"
+      ],
+      "year": 2009,
+      "openalexId": "W2163423973",
+      "venue": "Lecture Notes in Computer Science",
+      "pages": "1-35",
+      "catalogId": null,
+      "citation": "Mihir Bellare, Dennis Hofheinz and Scott Yilek, “Possibility and Impossibility Results for Encryption and Commitment Secure under Selective Opening,” EUROCRYPT 2009, pp. 1–35.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-642-01001-9_1",
+      "checkedUtc": "2026-12-31"
+    }
+  ]
+}

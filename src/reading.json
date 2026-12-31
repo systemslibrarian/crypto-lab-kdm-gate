@@ -1,0 +1,82 @@
+[
+  {
+    "label": "Security as a game",
+    "citation": "Shafi Goldwasser and Silvio Micali, “Probabilistic encryption,” Journal of Computer and System Sciences 28(2), 1984, pp. 270–299.",
+    "doi": "10.1016/0022-0000(84)90070-9",
+    "catalogId": null,
+    "checkedUtc": "2026-12-31",
+    "note": "What a game is: Where security as a game begins: an adversary must not be able to tell encryptions apart, and encryption must therefore be randomized. Section 5.1 already warns about encrypting messages the adversary cannot produce on its own."
+  },
+  {
+    "label": "Symmetric chosen-plaintext security",
+    "citation": "Mihir Bellare, Anand Desai, E. Jokipii and Phillip Rogaway, “A concrete security treatment of symmetric encryption,” 38th Annual Symposium on Foundations of Computer Science (FOCS 1997), pp. 394–403.",
+    "doi": "10.1109/SFCS.1997.646128",
+    "catalogId": null,
+    "checkedUtc": "2026-12-31",
+    "note": "What a game is: Chosen-plaintext security for symmetric encryption as a game with an oracle, in left-or-right and real-or-random forms, with advantage measured as a concrete number. The chosen-plaintext game: Why the real-or-zero form is a fair way to play the game: the paper relates real-or-random and left-or-right security with concrete bounds."
+  },
+  {
+    "label": "Key-dependent messages",
+    "citation": "John Black, Phillip Rogaway and Thomas Shrimpton, “Encryption-Scheme Security in the Presence of Key-Dependent Messages,” Selected Areas in Cryptography (SAC 2002), 2003, pp. 62–75.",
+    "doi": "10.1007/3-540-36492-7_6",
+    "catalogId": "EP2002-0100",
+    "checkedUtc": "2026-12-31",
+    "note": "The envelope: Section 2 gives the separating example this envelope makes fixed-length: output 0 followed by an ordinary ciphertext when the message is not the key, and 1 followed by the key when it is. The chosen-plaintext game: Section 3 states the chosen-plaintext game this exhibit runs: a Real oracle encrypts each message asked for, a Fake oracle encrypts that many zero bits, and the advantage is the difference in how often the adversary says Real. The key-dependent game: Definition 4.1: the KDM game, where the adversary names a fixed-length function g and the challenger encrypts g of the keys or that many zero bits. Section 4 notes that IND-CPA does not imply it. What is not here: KDM security defined for a vector of keys, of which cycles are a special case, and a KDM-secure scheme in the random-oracle model — neither built here. Challenge: The game the Challenge plays: your program may ask for the encryption of the key itself, and recovers the key when the scheme lets it."
+  },
+  {
+    "label": "AES-GCM",
+    "citation": "Morris J. Dworkin, “Recommendation for Block Cipher Modes of Operation: Galois/Counter Mode (GCM) and GMAC,” NIST Special Publication 800-38D, 2007.",
+    "doi": "10.6028/NIST.SP.800-38D",
+    "catalogId": null,
+    "checkedUtc": "2026-12-31",
+    "note": "The envelope: The standard for AES-GCM, the authenticated cipher inside the envelope’s 00 branch: a 96-bit nonce, the ciphertext and a 128-bit tag. Flip a bit: The GCM authentication tag the flipped ciphertext fails, and the counter mode underneath it that would have accepted the flip on its own."
+  },
+  {
+    "label": "Circular security from DDH",
+    "citation": "Dan Boneh, Shai Halevi, Mike Hamburg and Rafail Ostrovsky, “Circular-Secure Encryption from Decision Diffie-Hellman,” CRYPTO 2008, LNCS 5157, pp. 108–125.",
+    "doi": "10.1007/978-3-540-85174-5_7",
+    "catalogId": "CL13849",
+    "checkedUtc": "2026-12-31",
+    "note": "The key-dependent game: Why the game is not academic: the introduction gives a backup system that encrypts a disk holding its own backup key, and a disk-encryption key that can land on the disk it encrypts. What is not here: The first public-key scheme proven circular-secure without random oracles, from Decision Diffie–Hellman, secure for affine functions of the keys. Named, not built."
+  },
+  {
+    "label": "Non-malleability",
+    "citation": "Danny Dolev, Cynthia Dwork and Moni Naor, “Nonmalleable Cryptography,” SIAM Journal on Computing 30(2), 2000, pp. 391–437.",
+    "doi": "10.1137/S0097539795291562",
+    "catalogId": null,
+    "checkedUtc": "2026-12-31",
+    "note": "Flip a bit: Defines non-malleability: from a ciphertext, an adversary should not be able to produce a ciphertext of a related message, beyond what it could do without seeing it."
+  },
+  {
+    "label": "Relations among notions",
+    "citation": "Mihir Bellare, Anand Desai, David Pointcheval and Phillip Rogaway, “Relations among notions of security for public-key encryption schemes,” CRYPTO 1998, pp. 26–45.",
+    "doi": "10.1007/BFb0055718",
+    "catalogId": null,
+    "checkedUtc": "2026-12-31",
+    "note": "Flip a bit: Relates the notions for public-key encryption: non-malleability under chosen-plaintext attack implies indistinguishability, but not the other way round. The same gap exists for symmetric schemes, and AES-CTR falls into it here."
+  },
+  {
+    "label": "Authenticated encryption",
+    "citation": "Mihir Bellare and Chanathip Namprempre, “Authenticated Encryption: Relations among Notions and Analysis of the Generic Composition Paradigm,” ASIACRYPT 2000, pp. 531–545.",
+    "doi": "10.1007/3-540-44448-3_41",
+    "catalogId": null,
+    "checkedUtc": "2026-12-31",
+    "note": "Flip a bit: Authenticated encryption: ciphertext integrity together with chosen-plaintext security gives chosen-ciphertext security, which is why AES-GCM’s tag refuses the flipped ciphertext."
+  },
+  {
+    "label": "Circular security, named",
+    "citation": "Jan Camenisch and Anna Lysyanskaya, “An Efficient System for Non-transferable Anonymous Credentials with Optional Anonymity Revocation,” EUROCRYPT 2001, pp. 93–118.",
+    "doi": "10.1007/3-540-44987-6_7",
+    "catalogId": null,
+    "checkedUtc": "2026-12-31",
+    "note": "What is not here: Circular security, defined for an anonymous credential system in which encrypting a key cycle discourages users from sharing their keys."
+  },
+  {
+    "label": "Selective opening",
+    "citation": "Mihir Bellare, Dennis Hofheinz and Scott Yilek, “Possibility and Impossibility Results for Encryption and Commitment Secure under Selective Opening,” EUROCRYPT 2009, pp. 1–35.",
+    "doi": "10.1007/978-3-642-01001-9_1",
+    "catalogId": null,
+    "checkedUtc": "2026-12-31",
+    "note": "What is not here: Selective-opening security: the adversary opens some ciphertexts, messages and coins, and must learn nothing more about the rest than a simulator would. Built from lossy encryption. Named, not built."
+  }
+]

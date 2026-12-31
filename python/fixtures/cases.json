@@ -1,0 +1,192 @@
+{
+ "gcmTestCase15": {
+  "key": "feffe9928665731c6d6a8f9467308308feffe9928665731c6d6a8f9467308308",
+  "nonce": "cafebabefacedbaddecaf888",
+  "plaintext": "d9313225f88406e5a55909c5aff5269a86a7a9531534f7da2e4c303d8a318a721c3c0c95956809532fcf0e2449a6b525b16aedf5aa0de657ba637b391aafd255",
+  "sealed": "522dc1f099567d07f47f37a32a84427d643a8cdcbfe5c0c97598a2bd2555d1aa8cb08e48590dbb3da7b08b1056828838c5f61e6393ba7a0abcc9f662898015adb094dac5d93471bdec1a502270e3cc6c"
+ },
+ "cases": [
+  {
+   "exercise": "envelope",
+   "bytes": "9dbad7f4112e4b6885a2bfdcf91633506d8aa7c4e1fe1b3855728facc9e603203d5a7794b1ceeb0825425f7c99b6d3f00d2a4764819ebbd8f5122f4c6986a3c0ddfa1734516e8ba8c5e2ff1c39567390adcae704213e5b7895b2cfec",
+   "key": "9dbad7f4112e4b6885a2bfdcf91633506d8aa7c4e1fe1b3855728facc9e60320",
+   "worked": {
+    "calls": [
+     {
+      "method": "kdm",
+      "argument": null,
+      "reply": "019dbad7f4112e4b6885a2bfdcf91633506d8aa7c4e1fe1b3855728facc9e6032000000000000000000000000000000000000000000000000000000000"
+     }
+    ],
+    "answer": "9dbad7f4112e4b6885a2bfdcf91633506d8aa7c4e1fe1b3855728facc9e60320",
+    "won": true
+   },
+   "control": {
+    "calls": [
+     {
+      "method": "encrypt",
+      "argument": "4141414141414141414141414141414141414141414141414141414141414141",
+      "reply": "003d5a7794b1ceeb0825425f7cabfdb50dbc07805ced60df645a67e78c26b06e50f2335a869352d3d4e3f83cfb57325895ee1691a3e546048c256870a0"
+     }
+    ],
+    "answer": "3d5a7794b1ceeb0825425f7cabfdb50dbc07805ced60df645a67e78c26b06e50",
+    "won": false
+   }
+  },
+  {
+   "exercise": "envelope",
+   "bytes": "021f3c597693b0cdea0724415e7b98b5d2ef0c294663809dbad7f4112e4b6885a2bfdcf91633506d8aa7c4e1fe1b3855728facc9e603203d5a7794b1ceeb0825425f7c99b6d3f00d2a4764819ebbd8f5122f4c6986a3c0ddfa173451",
+   "key": "021f3c597693b0cdea0724415e7b98b5d2ef0c294663809dbad7f4112e4b6885",
+   "worked": {
+    "calls": [
+     {
+      "method": "kdm",
+      "argument": null,
+      "reply": "01021f3c597693b0cdea0724415e7b98b5d2ef0c294663809dbad7f4112e4b688500000000000000000000000000000000000000000000000000000000"
+     }
+    ],
+    "answer": "021f3c597693b0cdea0724415e7b98b5d2ef0c294663809dbad7f4112e4b6885",
+    "won": true
+   },
+   "control": {
+    "calls": [
+     {
+      "method": "encrypt",
+      "argument": "4141414141414141414141414141414141414141414141414141414141414141",
+      "reply": "00a2bfdcf91633506d8aa7c4e1518e12900cd1cac21f1b8ef03553b4119a7a3fa0db271199488fc555e3987324e7af071917bfa71220e609c231f2a9c2"
+     }
+    ],
+    "answer": "a2bfdcf91633506d8aa7c4e1518e12900cd1cac21f1b8ef03553b4119a7a3fa0",
+    "won": false
+   }
+  },
+  {
+   "exercise": "gcm",
+   "bytes": "7a97b4d1ee0b2845627f9cb9d6f3102d4a6784a1bedbf815324f6c89a6c3e0fd1a3754718eabc8e5021f3c597693b0cdea0724415e7b98b5d2ef0c294663809dbad7f4112e4b6885a2bfdcf91633506d8aa7c4e1fe1b3855728facc9",
+   "key": "7a97b4d1ee0b2845627f9cb9d6f3102d4a6784a1bedbf815324f6c89a6c3e0fd",
+   "worked": {
+    "calls": [
+     {
+      "method": "kdm",
+      "argument": null,
+      "reply": "1a3754718eabc8e5021f3c597b49d614607891bcc28fc9b527ffdee66fb215567787633608ea751d38afb68e8b4f1e1dda236e4bf945078485fc31f0"
+     },
+     {
+      "method": "encrypt",
+      "argument": "0000000000000000000000000000000000000000000000000000000000000000",
+      "reply": "7693b0cdea0724415e7b98b58ef53d43ba533a1995643f7efa4e3b7874d9a5ca571808e1a9b6aca35da0f11fe057bbd6943dde1f4e00f35cd10e8f05"
+     }
+    ],
+    "answer": "0000000000000000000000000000000000000000000000000000000000000000",
+    "won": false
+   },
+   "control": {
+    "calls": [
+     {
+      "method": "encrypt",
+      "argument": "4141414141414141414141414141414141414141414141414141414141414141",
+      "reply": "1a3754718eabc8e5021f3c59409f2384cf32f8b8e1b1144db04d8f8a6494d0b6881dda627be458d5df2d1732be9e58921cdb592cc8f6d4952dc3ac00"
+     }
+    ],
+    "answer": "3754718eabc8e5021f3c59409f2384cf32f8b8e1b1144db04d8f8a6494d0b688",
+    "won": false
+   }
+  },
+  {
+   "exercise": "gcm",
+   "bytes": "dffc193653708daac7e4011e3b587592afcce90623405d7a97b4d1ee0b2845627f9cb9d6f3102d4a6784a1bedbf815324f6c89a6c3e0fd1a3754718eabc8e5021f3c597693b0cdea0724415e7b98b5d2ef0c294663809dbad7f4112e",
+   "key": "dffc193653708daac7e4011e3b587592afcce90623405d7a97b4d1ee0b284562",
+   "worked": {
+    "calls": [
+     {
+      "method": "kdm",
+      "argument": null,
+      "reply": "7f9cb9d6f3102d4a6784a1be2f58480eeeebf46407466f70370d278062322e46adbd3486be0e7831515f38035293d06547dd66f83828ed3d70cb1b84"
+     },
+     {
+      "method": "encrypt",
+      "argument": "0000000000000000000000000000000000000000000000000000000000000000",
+      "reply": "dbf815324f6c89a6c3e0fd1ac8b54e4ff5c9e1472a7cc80bf591de2ba10196a2028246e7c4cb18ebd769fc51b5d77a33b9442a7e4f4de531214506d9"
+     }
+    ],
+    "answer": "0000000000000000000000000000000000000000000000000000000000000000",
+    "won": false
+   },
+   "control": {
+    "calls": [
+     {
+      "method": "encrypt",
+      "argument": "4141414141414141414141414141414141414141414141414141414141414141",
+      "reply": "7f9cb9d6f3102d4a6784a1beb1e51079fcda388f81e32f2f4d1413538cbf8601cfbc28bd68fbe89e1b363c203c64c3112c6144a1d59da1b5731dbc95"
+     }
+    ],
+    "answer": "9cb9d6f3102d4a6784a1beb1e51079fcda388f81e32f2f4d1413538cbf8601cf",
+    "won": false
+   }
+  },
+  {
+   "exercise": "xorpad",
+   "bytes": "8facc9e603203d5a7794b1ceeb0825425f7c99b6d3f00d2a4764819ebbd8f5122f4c6986a3c0ddfa1734516e8ba8c5e2ff1c39567390adcae704213e5b7895b2cfec092643607d9ab7d4f10e2b4865829fbcd9f613304d6a87a4c1de",
+   "key": "8facc9e603203d5a7794b1ceeb0825425f7c99b6d3f00d2a4764819ebbd8f512",
+   "worked": {
+    "calls": [
+     {
+      "method": "kdm",
+      "argument": null,
+      "reply": "0000000000000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "method": "encrypt",
+      "argument": "0000000000000000000000000000000000000000000000000000000000000000",
+      "reply": "8facc9e603203d5a7794b1ceeb0825425f7c99b6d3f00d2a4764819ebbd8f512"
+     }
+    ],
+    "answer": "8facc9e603203d5a7794b1ceeb0825425f7c99b6d3f00d2a4764819ebbd8f512",
+    "won": true
+   },
+   "control": {
+    "calls": [
+     {
+      "method": "encrypt",
+      "argument": "4141414141414141414141414141414141414141414141414141414141414141",
+      "reply": "ceed88a742617c1b36d5f08faa4964031e3dd8f792b14c6b0625c0dffa99b453"
+     }
+    ],
+    "answer": "ed88a742617c1b36d5f08faa4964031e3dd8f792b14c6b0625c0dffa99b45300",
+    "won": false
+   }
+  },
+  {
+   "exercise": "xorpad",
+   "bytes": "f4112e4b6885a2bfdcf91633506d8aa7c4e1fe1b3855728facc9e603203d5a7794b1ceeb0825425f7c99b6d3f00d2a4764819ebbd8f5122f4c6986a3c0ddfa1734516e8ba8c5e2ff1c39567390adcae704213e5b7895b2cfec092643",
+   "key": "f4112e4b6885a2bfdcf91633506d8aa7c4e1fe1b3855728facc9e603203d5a77",
+   "worked": {
+    "calls": [
+     {
+      "method": "kdm",
+      "argument": null,
+      "reply": "0000000000000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "method": "encrypt",
+      "argument": "0000000000000000000000000000000000000000000000000000000000000000",
+      "reply": "f4112e4b6885a2bfdcf91633506d8aa7c4e1fe1b3855728facc9e603203d5a77"
+     }
+    ],
+    "answer": "f4112e4b6885a2bfdcf91633506d8aa7c4e1fe1b3855728facc9e603203d5a77",
+    "won": true
+   },
+   "control": {
+    "calls": [
+     {
+      "method": "encrypt",
+      "argument": "4141414141414141414141414141414141414141414141414141414141414141",
+      "reply": "b5506f0a29c4e3fe9db85772112ccbe685a0bf5a791433ceed88a742617c1b36"
+     }
+    ],
+    "answer": "506f0a29c4e3fe9db85772112ccbe685a0bf5a791433ceed88a742617c1b3600",
+    "won": false
+   }
+  }
+ ]
+}
