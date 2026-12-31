@@ -284,9 +284,15 @@ test.describe('displayed claims', () => {
     await openTab(page, /Flip a bit/);
     await page.locator('#ml-table-run').click();
     await expect(page.locator('#ml-table tbody tr')).toHaveCount(4, { timeout: 60_000 });
-    // Every panel's text, hidden ones included.
-    const text = await page.locator('main').evaluate((m) => m.textContent ?? '');
-    const sentences = text.split(/(?<=[.:;!?])\s+/).filter((x) => /(E′|envelope)/.test(x) && /authenticat/i.test(x));
+    // Every text block on the page, hidden panels included. A table cell is read with its row's header,
+    // so a cell in E′'s row counts as a statement about E′; blocks are split into sentences at . ! ?
+    const units = await page.locator('main').evaluate((m) => {
+      const out: string[] = [];
+      for (const el of m.querySelectorAll('p, li, dd, dt, caption, option, label, h2, h3, legend, .verdict')) out.push(el.textContent ?? '');
+      for (const td of m.querySelectorAll('td')) out.push(`${td.closest('tr')?.querySelector('th')?.textContent ?? ''} — ${td.textContent ?? ''}`);
+      return out;
+    });
+    const sentences = units.flatMap((u) => u.split(/(?<=[.!?])\s+/)).filter((x) => /(E′|envelope)/.test(x) && /authenticat/i.test(x));
     expect(sentences.length).toBeGreaterThan(0);
     for (const x of sentences) {
       expect(x, x).toMatch(/not authenticated|unauthenticated|no tag|00 branch/i);
