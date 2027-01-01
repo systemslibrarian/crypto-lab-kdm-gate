@@ -2,7 +2,7 @@
 
 **Key-dependent messages · a scheme that passes IND-CPA and leaks its key**
 
-Browser-based key-dependent-message security — an encryption scheme that passes the standard chosen-plaintext game side by side with the key-dependent-message game it fails, with a fixed-length envelope over real AES-GCM, both games run live, and the separation argument shown beside the measured results
+Browser-based key-dependent-message security — the chosen-plaintext game and the key-dependent-message game side by side against one envelope over real AES-256-GCM, with the key read straight out of a 61-byte ciphertext, a bit flip that AES-CTR accepts and AES-GCM refuses, and a Python Challenge that recovers the key
 
 ## What It Is
 
